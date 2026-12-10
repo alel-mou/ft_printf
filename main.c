@@ -1,9 +1,10 @@
 #include "ft_printf.h"
 #include <stdio.h>
-#include <limits.h>
 
 int	main()
 {
-	ft_printf("hello guys");
+	int v;
+	v = ft_printf("%p", &v);
+	ft_printf("\nv : %d\n", v);
 	return (0);
 }
