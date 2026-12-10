@@ -1,36 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putnbr.c                                        :+:      :+:    :+:   */
+/*   ft_handle_str.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 19:48:05 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/09 20:05:28 by alel-mou         ###   ########.fr       */
+/*   Created: 2026/12/09 17:03:54 by alel-mou          #+#    #+#             */
+/*   Updated: 2026/12/10 15:31:12 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr(int n)
+int	ft_putstr(const char *s)
 {
-	long	nu;
-	int		count;
+	int	i;
 
-	nu = n;
-	count = 0;
-	if (nu < 0)
+	i = 0;
+	while (s[i])
 	{
-		nu = -nu;
-		ft_putchar('-');
-		count++;
+		ft_putchar(s[i]);
+		i++;
 	}
-	if (0 <= nu && nu <= 9)
-	{
-		ft_putchar('0' + nu);
-		return (count + 1);
-	}
-	count += 1 + ft_putnbr(nu / 10);
-	ft_putchar('0' + (nu % 10));
-	return (count);
+	return (i);
+}
+
+int	ft_hanstr(va_list ap)
+{
+	char	*s;
+
+	s = va_arg(ap, char *);
+	return (ft_putstr(s));
 }

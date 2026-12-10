@@ -1,26 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   ft_hanprc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 17:03:54 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/09 19:38:09 by alel-mou         ###   ########.fr       */
+/*   Created: 2026/12/10 15:43:18 by alel-mou          #+#    #+#             */
+/*   Updated: 2026/12/10 15:45:51 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putstr(const char *s)
+int	ft_hanprc(va_list ap)
 {
-	int	i;
-
-	i = 0;
-	while (s[i])
-	{
-		ft_putchar(s[i]);
-		i++;
-	}
-	return (i);
+	return (ft_putchar('%'));
 }

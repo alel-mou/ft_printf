@@ -1,4 +1,4 @@
-NAME = ft_printf.a
+NAME = libftprintf.a
 
 CC = cc 
 CFLAGS = -Wall -Wextra -Werror
@@ -6,8 +6,8 @@ CFLAGS = -Wall -Wextra -Werror
 AR = ar 
 ARFLAGS = rcs
 
-SRCS = ft_printf.c ft_putchar.c ft_putstr.c ft_putnbr.c \
-		ft_putunbr.c ft_puthex.c ft_puthex_upper.c ft_putaddr.c
+SRCS = ft_hanchar.c ft_hanstr.c ft_hannbr.c ft_hanunbr.c ft_hanhex.c \
+		ft_hanhex_upper.c ft_hanaddr.c ft_printf.c \
 
 OBJS = $(SRCS:.c=.o)
 

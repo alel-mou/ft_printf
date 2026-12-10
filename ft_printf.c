@@ -6,9 +6,55 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 11:19:21 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:23:37 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+static int	ft_apply(char spec, va_list ap)
+{
+	const t_handler	hands[8] = {
+	{'c', ft_hanchar}, {'s', ft_hanstr}, {'p', ft_hanaddr},
+	{'d', ft_hannbr}, {'i', ft_hannbr}, {'u', ft_hanunbr},
+	{'x', ft_hanhex}, {'X', ft_hanhex_upper}
+	};
+	int				i;
+
+	i = 0;
+	while (i < 9)
+	{
+		if (spec == hands[i].spec)
+			return (hands[i].handle(ap));
+		i++;
+	}
+	return (-1);
+}
+
+int	ft_printf(const char *s, ...)
+{
+	va_list	ap;
+	int		i;
+	int		counter;
+	int		bytes;
+	
+	va_start(ap, s);
+	counter = 0;
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == '%')
+		{
+			bytes = ft_apply(s[i + 1], ap);
+			if (bytes == -1)
+				return (-1);
+			counter += bytes;
+			i++;
+		}
+		else
+			counter += ft_putchar(s[i]);
+		i++;
+	}
+	return (counter);
+}
 
