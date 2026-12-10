@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:29:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:25:45 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:14:45 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_puthex(unsigned long n)
 	int			count;
 
 	count = 0;
-	if (0 <= n && n <= 15)
+	if (n <= 15)
 	{
 		ft_putchar(hexdigs[n]);
 		return (1);

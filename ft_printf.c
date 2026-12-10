@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 18:28:59 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:06:09 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,10 @@ static int	ft_apply(char spec, va_list ap)
 	};
 	int				i;
 
+	if (spec == '%')
+		return (ft_putchar('%'));
 	i = 0;
-	while (i < 9)
+	while (i < 8)
 	{
 		if (spec == hands[i].spec)
 			return (hands[i].handle(ap));
@@ -37,7 +39,7 @@ int	ft_printf(const char *s, ...)
 	int		i;
 	int		counter;
 	int		bytes;
-	
+
 	va_start(ap, s);
 	counter = 0;
 	i = 0;
