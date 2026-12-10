@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:02:59 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/09 20:05:40 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/10 09:50:36 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,5 @@ int	ft_putunbr(unsigned int n)
 	}
 	count += 1 + ft_putnbr(n / 10);
 	ft_putchar('0' + (n % 10));
+	return (count);
 }

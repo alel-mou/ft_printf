@@ -3,7 +3,13 @@
 
 int	main()
 {
-	int v = ft_putnbr(0);
-	printf("v : %d\n", v);
+	int	x;
+	int count;
+	char	*s = "hello";
+	printf("original address : %p\n", s);
+	ft_putstr("my address : ");
+	count = ft_putaddr(s);
+	ft_putchar('\n');
+	printf("count : %d\n", count);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:00:43 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/09 20:07:19 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:10:17 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,7 @@ int	ft_putchar(char c);
 int	ft_putstr(const char *s);
 int	ft_putnbr(int n);
 int	ft_putunbr(unsigned int n);
-int	ft_puthex(int n, t_bool uppercase);
+int	ft_puthex(unsigned long n);
+int	ft_puthex_upper(unsigned long n);
+int	ft_putaddr(void	*addr);
 #endif

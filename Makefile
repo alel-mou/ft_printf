@@ -7,7 +7,7 @@ AR = ar
 ARFLAGS = rcs
 
 SRCS = ft_printf.c ft_putchar.c ft_putstr.c ft_putnbr.c \
-		ft_putunbr.c
+		ft_putunbr.c ft_puthex.c ft_puthex_upper.c ft_putaddr.c
 
 OBJS = $(SRCS:.c=.o)
 
