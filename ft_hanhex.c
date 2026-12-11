@@ -6,25 +6,41 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:29:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 20:14:45 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:55:35 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_puthex(unsigned long n)
+static int	ft_digcount(unsigned int n, long *sixteens)
 {
-	const char	*hexdigs = "0123456789abcdef";
-	int			count;
+	int	count;
 
-	count = 0;
-	if (n <= 15)
+	*sixteens = 1;
+	count = 1;
+	while (n / (*sixteens * 16))
 	{
-		ft_putchar(hexdigs[n]);
-		return (1);
+		count++;
+		*sixteens *= 16;
 	}
-	count += 1 + ft_puthex(n / 16);
-	ft_putchar(hexdigs[n % 16]);
+	return (count);
+}
+
+int	ft_puthex(unsigned int n)
+{
+	long		sixteens;
+	int			count;
+	int			index;
+	const char	hexdigits[16] = "0123456789abcdef";
+
+	count = ft_digcount(n, &sixteens);
+	while (sixteens)
+	{
+		index = (n / sixteens) % 16;
+		if (ft_putchar(hexdigits[index]) < 0)
+			return (-1);
+		sixteens /= 16;
+	}
 	return (count);
 }
 

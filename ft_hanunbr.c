@@ -6,25 +6,41 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:02:59 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 20:09:08 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:23:42 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stdio.h>
+#include <limits.h>
 
-int	ft_putunbr(unsigned int n)
+static int	ft_digcount(long n, long *tens)
 {
 	int	count;
 
-	count = 0;
-	if (n <= 9)
+	*tens = 1;
+	count = 1;
+	while (n / (*tens * 10))
 	{
-		ft_putchar('0' + n);
-		return (1);
+		*tens *= 10;
+		count++;
 	}
-	count += 1 + ft_putnbr(n / 10);
-	ft_putchar('0' + (n % 10));
 	return (count);
+}
+
+int	ft_putunbr(unsigned int n)
+{
+	long	tens;
+	int		digcount;
+
+	digcount = ft_digcount(n, &tens);
+	while (tens)
+	{
+		if (ft_putchar('0' + (n / tens) % 10) < 0)
+			return (-1);
+		tens /= 10;
+	}
+	return (digcount);
 }
 
 int	ft_hanunbr(va_list ap)

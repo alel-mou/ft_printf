@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:53:55 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 17:25:22 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:03:11 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,6 @@ int	ft_putaddr(void	*addr)
 		ft_putstr("(nil)");
 		return (5);
 	}
-	count = ft_putstr("0x");
-	n = (unsigned long)addr;
-	count += ft_puthex(n);
-	return (count);
 }
 
 int	ft_hanaddr(va_list ap)

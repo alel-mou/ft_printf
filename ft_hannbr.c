@@ -1,38 +1,52 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_handle_nbr.c                                    :+:      :+:    :+:   */
+/*   ft_hannbr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:48:05 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 15:31:33 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:09:46 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr(int n)
+static int	ft_digcount(long n, long *tens)
 {
-	long	nu;
-	int		count;
+	int	count;
 
-	nu = n;
-	count = 0;
-	if (nu < 0)
+	*tens = 1;
+	count = 1;
+	while (n / (*tens * 10))
 	{
-		nu = -nu;
-		ft_putchar('-');
+		*tens *= 10;
 		count++;
 	}
-	if (0 <= nu && nu <= 9)
-	{
-		ft_putchar('0' + nu);
-		return (count + 1);
-	}
-	count += 1 + ft_putnbr(nu / 10);
-	ft_putchar('0' + (nu % 10));
 	return (count);
+}
+
+int	ft_putnbr(long n)
+{
+	long	an;
+	long	tens;
+	int		digcount;
+
+	an = n;
+	if (an < 0)
+	{
+		if (ft_putchar('-') < 0)
+			return (-1);
+		an = -an;
+	}
+	digcount = ft_digcount(an, &tens);
+	while (tens)
+	{
+		if (ft_putchar('0' + (an / tens) % 10) < 0)
+			return (-1);
+		tens /= 10;
+	}
+	return ((n < 0) + digcount);
 }
 
 int	ft_hannbr(va_list ap)

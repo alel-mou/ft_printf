@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/10 20:06:09 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:42:01 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,11 @@ int	ft_printf(const char *s, ...)
 		i++;
 	}
 	return (counter);
+}
+
+int	main()
+{
+	int v = ft_puthex(16);
+	printf("\ndigits : %d\n", v);
+	return (0);
 }
