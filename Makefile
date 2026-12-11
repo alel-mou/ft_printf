@@ -17,7 +17,7 @@ $(NAME): $(OBJS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 %.o: %.c ft_printf.h
-	$(CC) -c $(CFLAGS) $(word 1, $^) -o $@
+	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:
 	rm -rf $(OBJS)
