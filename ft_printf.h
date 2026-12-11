@@ -6,14 +6,14 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:00:43 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 14:58:32 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:56:42 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
-# include <unistd.h>
 # include <stdarg.h>
+# include <unistd.h>
 
 typedef enum e_bool
 {
@@ -41,7 +41,7 @@ int	ft_hannbr(va_list ap);
 int	ft_putunbr(unsigned int n);
 int	ft_hanunbr(va_list ap);
 
-int	ft_puthex(unsigned int n);
+int	ft_puthex(unsigned long n);
 int	ft_hanhex(va_list ap);
 
 int	ft_puthex_upper(unsigned int n);
@@ -49,6 +49,4 @@ int	ft_hanhex_upper(va_list ap);
 
 int	ft_putaddr(void	*addr);
 int	ft_hanaddr(va_list ap);
-
-int	ft_hanprc(va_list ap);
 #endif

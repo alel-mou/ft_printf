@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 14:42:01 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:54:52 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,33 +36,27 @@ static int	ft_apply(char spec, va_list ap)
 int	ft_printf(const char *s, ...)
 {
 	va_list	ap;
-	int		i;
 	int		counter;
 	int		bytes;
 
 	va_start(ap, s);
 	counter = 0;
-	i = 0;
-	while (s[i])
+	while (*s)
 	{
-		if (s[i] == '%')
+		if (*s == '%')
 		{
-			bytes = ft_apply(s[i + 1], ap);
-			if (bytes == -1)
+			bytes = ft_apply(*++s, ap);
+			if (bytes < 0)
 				return (-1);
-			counter += bytes;
-			i++;
 		}
 		else
-			counter += ft_putchar(s[i]);
-		i++;
+		{
+			bytes = ft_putchar(*s);
+			if (bytes < 0)
+				return (-1);
+		}
+		counter += bytes;
+		s++;
 	}
 	return (counter);
-}
-
-int	main()
-{
-	int v = ft_puthex(16);
-	printf("\ndigits : %d\n", v);
-	return (0);
 }

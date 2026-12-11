@@ -6,19 +6,19 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:29:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 14:55:35 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:18:51 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_digcount(unsigned int n, long *sixteens)
+static int	ft_digcount(unsigned long n, long *sixteens)
 {
 	int	count;
 
 	*sixteens = 1;
 	count = 1;
-	while (n / (*sixteens * 16))
+	while (n / *sixteens >= 16)
 	{
 		count++;
 		*sixteens *= 16;
@@ -26,7 +26,7 @@ static int	ft_digcount(unsigned int n, long *sixteens)
 	return (count);
 }
 
-int	ft_puthex(unsigned int n)
+int	ft_puthex(unsigned long n)
 {
 	long		sixteens;
 	int			count;

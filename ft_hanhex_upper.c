@@ -6,13 +6,11 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:43:18 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 15:01:08 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:47:43 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stdio.h>
-#include <limits.h>
 
 static int	ft_digcount(unsigned int n, long *sixteens)
 {
