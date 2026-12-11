@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 10:29:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 16:18:51 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 20:18:09 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	ft_puthex(unsigned long n)
 	long		sixteens;
 	int			count;
 	int			index;
-	const char	hexdigits[16] = "0123456789abcdef";
+	const char	hexdigits[17] = "0123456789abcdef";
 
 	count = ft_digcount(n, &sixteens);
 	while (sixteens)

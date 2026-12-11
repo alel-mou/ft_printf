@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 18:06:41 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:08:48 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	ft_printf(const char *s, ...)
 
 	va_start(ap, s);
 	counter = 0;
-	while (*s)
+	while (s && *s)
 	{
 		if (*s == '%')
 		{
@@ -59,5 +59,5 @@ int	ft_printf(const char *s, ...)
 		s++;
 	}
 	va_end(ap);
-	return (counter);
+	return ((-1 * (s == NULL)) + counter);
 }

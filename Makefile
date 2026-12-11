@@ -27,4 +27,6 @@ fclean: clean
 
 re: fclean all
 
+build: $(NAME)
+	cc main.c $(NAME) -o prog
 .PHONY: clean
