@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:00:43 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 15:56:42 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/12 09:53:50 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,6 @@
 # define FT_PRINTF_H
 # include <stdarg.h>
 # include <unistd.h>
-
-typedef enum e_bool
-{
-	FALSE,
-	TRUE
-}		t_bool;
 
 typedef struct s_handler
 {

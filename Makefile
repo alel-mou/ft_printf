@@ -7,7 +7,7 @@ AR = ar
 ARFLAGS = rcs
 
 SRCS = ft_hanchar.c ft_hanstr.c ft_hannbr.c ft_hanunbr.c ft_hanhex.c \
-		ft_hanhex_upper.c ft_hanaddr.c ft_printf.c \
+		ft_hanhex_upper.c ft_hanaddr.c ft_printf.c 
 
 OBJS = $(SRCS:.c=.o)
 
@@ -27,6 +27,4 @@ fclean: clean
 
 re: fclean all
 
-build: $(NAME)
-	cc main.c $(NAME) -o prog
 .PHONY: clean

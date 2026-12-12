@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/11 23:08:48 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:20:09 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,31 +33,39 @@ static int	ft_apply(char spec, va_list ap)
 	return (-1);
 }
 
-int	ft_printf(const char *s, ...)
+static int	ft_process(const char *s, va_list ap)
 {
-	va_list	ap;
-	int		counter;
-	int		bytes;
+	int	count;
+	int	bytes;
 
-	va_start(ap, s);
-	counter = 0;
-	while (s && *s)
+	count = 0;
+	while (*s)
 	{
 		if (*s == '%')
 		{
 			bytes = ft_apply(*++s, ap);
 			if (bytes < 0)
 				return (-1);
+			count += bytes;
 		}
+		else if (ft_putchar(*s) < 0)
+			return (-1);
 		else
-		{
-			bytes = ft_putchar(*s);
-			if (bytes < 0)
-				return (-1);
-		}
-		counter += bytes;
+			count++;
 		s++;
 	}
+	return (count);
+}
+
+int	ft_printf(const char *s, ...)
+{
+	va_list	ap;
+	int		count;
+
+	if (!s)
+		return (-1);
+	va_start(ap, s);
+	count = ft_process(s, ap);
 	va_end(ap);
-	return ((-1 * (s == NULL)) + counter);
+	return (-1 * (count < 0) + (count >= 0) * count);
 }
