@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:00:43 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/12 09:53:50 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:58:55 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define FT_PRINTF_H
 # include <stdarg.h>
 # include <unistd.h>
+# include <limits.h>
 
 typedef struct s_handler
 {
@@ -21,26 +22,26 @@ typedef struct s_handler
 	int		(*handle)(va_list);
 }		t_handler;
 
-int	ft_printf(const char *s, ...);
+int		ft_printf(const char *s, ...);
 
-int	ft_putchar(char c);
-int	ft_hanchar(va_list ap);
+int		ft_putchar(char c);
+int		ft_hanchar(va_list ap);
 
-int	ft_putstr(const char *s);
-int	ft_hanstr(va_list ap);
+long	ft_putstr(const char *s);
+int		ft_hanstr(va_list ap);
 
-int	ft_putnbr(long n);
-int	ft_hannbr(va_list ap);
+int		ft_putnbr(long n);
+int		ft_hannbr(va_list ap);
 
-int	ft_putunbr(unsigned int n);
-int	ft_hanunbr(va_list ap);
+int		ft_putunbr(unsigned int n);
+int		ft_hanunbr(va_list ap);
 
-int	ft_puthex(unsigned long n);
-int	ft_hanhex(va_list ap);
+int		ft_puthex(unsigned long n);
+int		ft_hanhex(va_list ap);
 
-int	ft_puthex_upper(unsigned int n);
-int	ft_hanhex_upper(va_list ap);
+int		ft_puthex_upper(unsigned int n);
+int		ft_hanhex_upper(va_list ap);
 
-int	ft_putaddr(void	*addr);
-int	ft_hanaddr(va_list ap);
+int		ft_putaddr(void	*addr);
+int		ft_hanaddr(va_list ap);
 #endif

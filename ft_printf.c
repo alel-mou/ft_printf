@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:19:57 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/12 10:20:09 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/12 11:30:41 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,10 @@ static int	ft_apply(char spec, va_list ap)
 	return (-1);
 }
 
-static int	ft_process(const char *s, va_list ap)
+static long	ft_process(const char *s, va_list ap)
 {
-	int	count;
-	int	bytes;
+	long	count;
+	int		bytes;
 
 	count = 0;
 	while (*s)
@@ -60,12 +60,14 @@ static int	ft_process(const char *s, va_list ap)
 int	ft_printf(const char *s, ...)
 {
 	va_list	ap;
-	int		count;
+	long	count;
 
 	if (!s)
 		return (-1);
 	va_start(ap, s);
 	count = ft_process(s, ap);
 	va_end(ap);
-	return (-1 * (count < 0) + (count >= 0) * count);
+	if (count < 0 || count > INT_MAX)
+		return (-1);
+	return (count);
 }
